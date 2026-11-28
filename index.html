@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>心理压力测试 · PSS-10 感知压力量表</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #f4f6f2;
+        --bg-deep: #e9efe6;
+        --card: #ffffff;
+        --ink: #1e2b23;
+        --ink-soft: #4c5d53;
+        --ink-faint: #7d8f83;
+        --line: #dce5da;
+        --accent: #2e7d5b;
+        --accent-deep: #1f5c41;
+        --accent-soft: #e3f0e8;
+        --amber: #c98a2d;
+        --amber-soft: #faf0dc;
+        --red: #b4443c;
+        --red-soft: #f9e8e6;
+        --track: #e2eae0;
+        --shadow: 0 10px 34px rgba(31, 66, 48, .10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121814;
+          --bg-deep: #0d120e;
+          --card: #1b241d;
+          --ink: #e8efe9;
+          --ink-soft: #b3c2b6;
+          --ink-faint: #84958a;
+          --line: #2c3a30;
+          --accent: #5cb98c;
+          --accent-deep: #8fd3ae;
+          --accent-soft: #22382c;
+          --amber: #e0aa4e;
+          --amber-soft: #3a2f1a;
+          --red: #e08a82;
+          --red-soft: #3d2422;
+          --track: #2a362d;
+          --shadow: 0 10px 34px rgba(0, 0, 0, .45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+        color: var(--ink);
+        min-height: 100vh;
+        line-height: 1.65;
+      }
+      .wrap { max-width: 700px; margin: 0 auto; padding: 28px 18px 56px; }
+
+      /* ---------- 通用 ---------- */
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 30px 26px;
+      }
+      .hidden { display: none !important; }
+      h1, h2 { font-family: "Noto Serif SC", "Songti SC", serif; margin: 0; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: none; cursor: pointer; font: inherit; font-weight: 700;
+        border-radius: 999px; padding: 13px 30px; min-height: 48px;
+        transition: transform .12s ease, background .15s ease, opacity .15s ease;
+      }
+      .btn:active { transform: scale(.97); }
+      .btn-primary { background: var(--accent); color: #fff; }
+      .btn-primary:hover { background: var(--accent-deep); }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #0d1a12; } .btn-primary:hover { color: #0d1a12; } }
+      .btn-ghost { background: transparent; color: var(--ink-soft); border: 1px solid var(--line); }
+      .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+      .btn[disabled] { opacity: .38; pointer-events: none; }
+
+      /* ---------- 开始页 ---------- */
+      .hero-mark {
+        width: 58px; height: 58px; border-radius: 16px;
+        background: var(--accent-soft);
+        display: flex; align-items: center; justify-content: center;
+        margin-bottom: 20px;
+      }
+      .hero-mark svg { width: 32px; height: 32px; }
+      #screen-start h1 { font-size: 32px; font-weight: 900; letter-spacing: .02em; }
+      .hero-sub { color: var(--ink-soft); font-size: 16px; margin: 12px 0 0; }
+      .hero-facts {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 24px 0;
+      }
+      .fact {
+        background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+        padding: 12px 8px; text-align: center;
+      }
+      .fact b { display: block; font-size: 19px; color: var(--accent-deep); font-family: "Noto Serif SC", serif; }
+      .fact span { font-size: 12.5px; color: var(--ink-faint); }
+      .howto { margin: 0 0 24px; padding: 0; list-style: none; }
+      .howto li { display: flex; gap: 10px; padding: 7px 0; color: var(--ink-soft); font-size: 15px; }
+      .howto .n {
+        flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%;
+        background: var(--accent-soft); color: var(--accent-deep);
+        font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 2px;
+      }
+      .scale-note { font-size: 13px; color: var(--ink-faint); margin-top: 18px; }
+
+      /* ---------- 答题页 ---------- */
+      .quiz-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+      .quiz-count { font-family: "Noto Serif SC", serif; font-weight: 700; font-size: 15px; color: var(--ink-soft); }
+      .quiz-count b { color: var(--accent-deep); font-size: 20px; }
+      .quiz-hint { font-size: 13px; color: var(--ink-faint); }
+      .progress { height: 8px; background: var(--track); border-radius: 99px; overflow: hidden; margin-bottom: 26px; }
+      .progress-bar { height: 100%; background: var(--accent); border-radius: 99px; width: 0%; transition: width .35s ease; }
+      .q-label { font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--accent); margin-bottom: 8px; }
+      .q-text { font-family: "Noto Serif SC", serif; font-size: 23px; font-weight: 700; line-height: 1.5; margin: 0 0 8px; }
+      .q-frame { font-size: 14px; color: var(--ink-faint); margin: 0 0 22px; }
+      .options { display: flex; flex-direction: column; gap: 10px; }
+      .opt {
+        display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+        font: inherit; font-size: 16.5px; color: var(--ink);
+        background: var(--bg); border: 1.5px solid var(--line); border-radius: 14px;
+        padding: 14px 16px; min-height: 54px; cursor: pointer;
+        transition: border-color .12s ease, background .12s ease;
+      }
+      .opt:hover { border-color: var(--accent); }
+      .opt .dot {
+        flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%;
+        border: 2px solid var(--ink-faint); position: relative; transition: border-color .12s ease;
+      }
+      .opt.selected { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+      .opt.selected .dot { border-color: var(--accent); }
+      .opt.selected .dot::after {
+        content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent);
+      }
+      .opt .freq { margin-left: auto; font-size: 12.5px; color: var(--ink-faint); font-weight: 400; white-space: nowrap; }
+      .quiz-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; }
+      .fade-in { animation: fadeSlide .3s ease both; }
+      @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } .progress-bar { transition: none; } }
+
+      /* ---------- 结果页 ---------- */
+      .result-head { text-align: center; }
+      .gauge-wrap { position: relative; width: 220px; margin: 6px auto 0; }
+      .gauge-wrap svg { display: block; width: 100%; }
+      .gauge-center { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; }
+      .gauge-score { font-family: "Noto Serif SC", serif; font-size: 52px; font-weight: 900; line-height: 1; }
+      .gauge-total { font-size: 13px; color: var(--ink-faint); }
+      .level-badge {
+        display: inline-block; margin-top: 14px; padding: 6px 18px; border-radius: 999px;
+        font-weight: 700; font-size: 17px;
+      }
+      .level-low { background: var(--accent-soft); color: var(--accent-deep); }
+      .level-mid { background: var(--amber-soft); color: var(--amber); }
+      .level-high { background: var(--red-soft); color: var(--red); }
+      .result-desc { color: var(--ink-soft); font-size: 15.5px; margin: 16px auto 0; max-width: 520px; text-align: left; }
+      .bands { margin: 26px 0 4px; }
+      .band { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 14px; color: var(--ink-soft); }
+      .band .swatch { flex: 0 0 12px; width: 12px; height: 12px; border-radius: 4px; }
+      .band .range { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--ink-faint); white-space: nowrap; }
+      .band.current { font-weight: 700; color: var(--ink); }
+      .band.current .you { font-size: 12px; background: var(--accent); color: #fff; border-radius: 99px; padding: 2px 9px; }
+      @media (prefers-color-scheme: dark) { .band.current .you { color: #0d1a12; } }
+
+      .tips { margin-top: 28px; }
+      .tips h2 { font-size: 20px; margin-bottom: 12px; }
+      .tips ul { margin: 0; padding: 0; list-style: none; }
+      .tips li { display: flex; gap: 10px; padding: 8px 0; color: var(--ink-soft); font-size: 15px; border-bottom: 1px dashed var(--line); }
+      .tips li:last-child { border-bottom: none; }
+      .tips li::before { content: "·"; color: var(--accent); font-weight: 900; font-size: 20px; line-height: 1.2; }
+
+      /* 呼吸练习 */
+      .breath {
+        margin-top: 28px; background: var(--bg); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 22px; text-align: center;
+      }
+      .breath h2 { font-size: 19px; }
+      .breath p { color: var(--ink-soft); font-size: 14px; margin: 8px 0 0; }
+      .breath-stage { height: 150px; display: flex; align-items: center; justify-content: center; }
+      .breath-circle {
+        width: 84px; height: 84px; border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, var(--accent), var(--accent-deep));
+        opacity: .9; transform: scale(1);
+      }
+      .breath-circle.anim { animation: breathe 14s ease-in-out infinite; }
+      @keyframes breathe {
+        0% { transform: scale(1); } 28.6% { transform: scale(1.55); }
+        57.1% { transform: scale(1.55); } 100% { transform: scale(1); }
+      }
+      @media (prefers-reduced-motion: reduce) { .breath-circle.anim { animation: none; } }
+      .breath-word { font-family: "Noto Serif SC", serif; font-size: 19px; font-weight: 700; min-height: 30px; }
+      .result-actions { display: flex; gap: 12px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+      .disclaimer {
+        margin-top: 26px; font-size: 12.5px; color: var(--ink-faint); line-height: 1.7;
+        border-top: 1px solid var(--line); padding-top: 16px;
+      }
+      .disclaimer strong { color: var(--ink-soft); }
+
+      footer { text-align: center; color: var(--ink-faint); font-size: 12.5px; margin-top: 22px; }
+
+      @media (max-width: 520px) {
+        .wrap { padding: 16px 12px 44px; }
+        .card { padding: 24px 18px; }
+        #screen-start h1 { font-size: 27px; }
+        .q-text { font-size: 20.5px; }
+        .hero-facts { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .fact b { font-size: 16px; }
+        .gauge-wrap { width: 190px; }
+        .gauge-score { font-size: 44px; }
+        .quiz-nav .btn { padding: 13px 20px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ============ 开始页 ============ -->
+      <section id="screen-start" class="card">
+        <div class="hero-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2e7d5b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21c-4.8-2.6-8-6.2-8-10.4C4 7.2 6.4 5 9 5c1.2 0 2.3.5 3 1.3C12.7 5.5 13.8 5 15 5c2.6 0 5 2.2 5 5.6 0 4.2-3.2 7.8-8 10.4Z"/>
+            <path d="M3.5 12h4l1.6-3.4 2.4 6 1.7-2.6h7.3"/>
+          </svg>
+        </div>
+        <h1>心理压力测试</h1>
+        <p class="hero-sub">最近一个月，你的压力到底有多大？回答 10 个问题，马上知道结果。</p>
+
+        <div class="hero-facts">
+          <div class="fact"><b>10 题</b><span>题目数量</span></div>
+          <div class="fact"><b>约 2 分钟</b><span>答完用时</span></div>
+          <div class="fact"><b>0–40 分</b><span>三档解读</span></div>
+        </div>
+
+        <ul class="howto">
+          <li><span class="n">1</span><span>回想<b>最近一个月</b>的真实感受，不要想太久，选第一反应。</span></li>
+          <li><span class="n">2</span><span>每题从「从不」到「总是」5 个选项里选一个，没有对错。</span></li>
+          <li><span class="n">3</span><span>答完立刻出分，并按你的分数给出对应的减压建议。</span></li>
+        </ul>
+
+        <button class="btn btn-primary" id="btn-start" style="width:100%;">开始测试</button>
+        <p class="scale-note">本测试采用国际通用的 <b>PSS-10 感知压力量表</b>（Cohen 等，1983），是全球使用最广的压力自评工具之一。结果只反映你近期的主观压力感受，不作医学诊断。</p>
+      </section>
+
+      <!-- ============ 答题页 ============ -->
+      <section id="screen-quiz" class="card hidden">
+        <div class="quiz-top">
+          <div class="quiz-count">第 <b id="q-now">1</b> / 10 题</div>
+          <div class="quiz-hint">最近一个月里……</div>
+        </div>
+        <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+
+        <div id="q-body" class="fade-in">
+          <div class="q-label">在最近一个月里</div>
+          <p class="q-text" id="q-text"></p>
+          <p class="q-frame">请选择最符合你实际感受的一项</p>
+          <div class="options" id="options"></div>
+        </div>
+
+        <div class="quiz-nav">
+          <button class="btn btn-ghost" id="btn-prev">上一题</button>
+          <button class="btn btn-primary" id="btn-next" disabled>下一题</button>
+        </div>
+      </section>
+
+      <!-- ============ 结果页 ============ -->
+      <section id="screen-result" class="card hidden">
+        <div class="result-head">
+          <h2 style="font-size:24px;">你的压力得分</h2>
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 220 128" aria-hidden="true">
+              <path d="M 18 118 A 92 92 0 0 1 202 118" fill="none" stroke="var(--track)" stroke-width="15" stroke-linecap="round"/>
+              <path id="gauge-arc" d="M 18 118 A 92 92 0 0 1 202 118" fill="none" stroke="#2e7d5b" stroke-width="15" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"/>
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-score" id="final-score">0</div>
+              <div class="gauge-total">满分 40 分</div>
+            </div>
+          </div>
+          <div><span class="level-badge" id="level-badge"></span></div>
+          <p class="result-desc" id="result-desc"></p>
+        </div>
+
+        <div class="bands" id="bands">
+          <div class="band" data-band="low"><span class="swatch" style="background:#2e7d5b;"></span>压力较小<span class="range">0 – 13 分</span></div>
+          <div class="band" data-band="mid"><span class="swatch" style="background:#c98a2d;"></span>压力中等<span class="range">14 – 26 分</span></div>
+          <div class="band" data-band="high"><span class="swatch" style="background:#b4443c;"></span>压力较大<span class="range">27 – 40 分</span></div>
+        </div>
+
+        <div class="tips">
+          <h2 id="tips-title">给你的建议</h2>
+          <ul id="tips-list"></ul>
+        </div>
+
+        <div class="breath">
+          <h2>现在就试试：4-4-6 呼吸放松</h2>
+          <p>跟着圆圈的节奏呼吸 —— 吸气 4 秒、屏住 4 秒、呼气 6 秒，做几轮就能明显松下来。</p>
+          <div class="breath-stage"><div class="breath-circle" id="breath-circle"></div></div>
+          <div class="breath-word" id="breath-word">准备好了就点开始</div>
+          <div style="margin-top:14px;">
+            <button class="btn btn-primary" id="btn-breath">开始呼吸练习</button>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-ghost" id="btn-restart">重新测试</button>
+        </div>
+
+        <p class="disclaimer"><strong>说明：</strong>本测试基于 PSS-10 感知压力量表计分（第 4、5、7、8 题为反向计分），结果仅供自我了解参考，不能代替专业心理评估或医学诊断。如果你长期感到焦虑、失眠、情绪低落，或压力已经影响到工作和生活，请及时联系专业心理咨询师或就医，也可以拨打全国心理援助热线 <strong>12356</strong>。</p>
+      </section>
+
+      <footer>心理压力测试 · PSS-10 感知压力量表 · proice13.ipv64.net</footer>
+    </div>
+
+    <script>
+      // PSS-10 感知压力量表（中文版常用译法）；reverse=true 为反向计分题
+      var QUESTIONS = [
+        { text: "你因为一些出乎意料的事情发生，而感到心烦意乱。", reverse: false },
+        { text: "你感觉无法控制生活中的重要事情。", reverse: false },
+        { text: "你感到紧张不安、压力很大。", reverse: false },
+        { text: "你能成功处理生活中那些令人烦恼的事情。", reverse: true },
+        { text: "你感觉自己能有效地应对生活中发生的重要变化。", reverse: true },
+        { text: "你感到无法应付那些自己必须去做的事情。", reverse: false },
+        { text: "你能够控制生活中那些令人烦恼的事情。", reverse: true },
+        { text: "你感觉一切事情都尽在自己的掌握之中。", reverse: true },
+        { text: "你因为一些超出自己控制范围的事情而感到生气。", reverse: false },
+        { text: "你感觉困难堆积如山，自己无法克服。", reverse: false }
+      ];
+      var OPTIONS = [
+        { label: "从不", freq: "一次也没有" },
+        { label: "几乎不", freq: "偶尔出现" },
+        { label: "有时", freq: "时不时出现" },
+        { label: "经常", freq: "比较频繁" },
+        { label: "总是", freq: "几乎天天如此" }
+      ];
+      var LEVELS = {
+        low: {
+          name: "压力较小", cls: "level-low", color: "#2e7d5b",
+          desc: "你最近一个月的压力处在比较健康的范围。生活里难免有起伏，但你大多能稳住节奏、把事情一件件处理掉。继续保持现在的生活方式，留意别让小压力慢慢攒起来就好。",
+          tipsTitle: "保持状态，这样做",
+          tips: [
+            "保持规律作息和运动习惯，这是你现在状态好的底子，别轻易打破。",
+            "把让你放松的事固定下来：散步、听歌、和朋友聊天，忙起来也留一点时间给它。",
+            "压力小的时候适合处理拖了很久的事，趁状态好把它们清掉。",
+            "每隔一两个月可以再测一次，看看自己的压力有没有悄悄变大。"
+          ]
+        },
+        mid: {
+          name: "压力中等", cls: "level-mid", color: "#c98a2d",
+          desc: "你最近一个月承受着中等程度的压力：有些事让你觉得有点失控、应付不过来，但还没到扛不住的程度。这个阶段最值得重视——及时减压，别让它继续往上走。",
+          tipsTitle: "减压建议，从这几件小事开始",
+          tips: [
+            "把压在心里的事写下来，分成「能改变的」和「改变不了的」，先动手处理能改变的那部分。",
+            "每天留 20–30 分钟完全放松：快走、拉伸、听音乐都行，关键是别刷手机。",
+            "睡眠是最便宜的减压药：固定上床时间，睡前半小时放下手机。",
+            "别一个人硬扛，跟家人或朋友说说最近的烦心事，说出来本身就能卸掉一半。",
+            "试试下面的呼吸练习，紧张时随时能用。"
+          ]
+        },
+        high: {
+          name: "压力较大", cls: "level-high", color: "#b4443c",
+          desc: "你最近一个月的压力已经偏大了：你可能经常觉得事情不受控制、困难堆积、怎么都处理不完。这不是你不够努力，而是负荷确实太重了。请认真对待这个结果，先给自己减负，再考虑其他。",
+          tipsTitle: "请优先做这几件事",
+          tips: [
+            "先砍负担：手头的事按重要程度排一排，不紧急的往后放，能推掉的推掉，能求助的开口求助。",
+            "保证基本盘：好好吃饭、尽量睡够、每天出门走一走，状态差的时候先照顾身体。",
+            "每天做几轮下面的呼吸练习，或者试试正念冥想 App，给大脑留出停下来的时间。",
+            "找一个信任的人认真聊一次，把压力说清楚；如果身边没有合适的人，可以拨打心理援助热线 12356。",
+            "如果这种状态已经持续几周，并伴随失眠、情绪低落、注意力难以集中，请尽快找专业心理咨询师或去医院心理科看看——这是对自己负责，不是小题大做。"
+          ]
+        }
+      };
+
+      var answers = new Array(QUESTIONS.length).fill(null);
+      var current = 0;
+
+      var $ = function (id) { return document.getElementById(id); };
+      var screenStart = $("screen-start"), screenQuiz = $("screen-quiz"), screenResult = $("screen-result");
+
+      function show(screen) {
+        [screenStart, screenQuiz, screenResult].forEach(function (s) { s.classList.add("hidden"); });
+        screen.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderQuestion() {
+        var q = QUESTIONS[current];
+        $("q-now").textContent = current + 1;
+        $("q-text").textContent = q.text;
+        $("progress-bar").style.width = ((current) / QUESTIONS.length * 100) + "%";
+        var box = $("options");
+        box.innerHTML = "";
+        OPTIONS.forEach(function (opt, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "opt" + (answers[current] === i ? " selected" : "");
+          b.innerHTML = '<span class="dot"></span><span>' + opt.label + '</span><span class="freq">' + opt.freq + '</span>';
+          b.addEventListener("click", function () { selectOption(i); });
+          box.appendChild(b);
+        });
+        $("btn-prev").disabled = current === 0;
+        $("btn-next").textContent = current === QUESTIONS.length - 1 ? "查看结果" : "下一题";
+        $("btn-next").disabled = answers[current] === null;
+        var body = $("q-body");
+        body.classList.remove("fade-in"); void body.offsetWidth; body.classList.add("fade-in");
+      }
+
+      function selectOption(i) {
+        answers[current] = i;
+        var opts = $("options").children;
+        for (var k = 0; k < opts.length; k++) opts[k].classList.toggle("selected", k === i);
+        $("btn-next").disabled = false;
+        // 选完自动进下一题（最后一题停留在本题，等用户点「查看结果」）
+        if (current < QUESTIONS.length - 1) {
+          setTimeout(function () { current++; renderQuestion(); }, 220);
+        }
+      }
+
+      function totalScore() {
+        var sum = 0;
+        QUESTIONS.forEach(function (q, i) {
+          var v = answers[i];
+          sum += q.reverse ? (4 - v) : v;
+        });
+        return sum;
+      }
+
+      function showResult() {
+        var score = totalScore();
+        var key = score <= 13 ? "low" : (score <= 26 ? "mid" : "high");
+        var lv = LEVELS[key];
+        show(screenResult);
+
+        $("final-score").textContent = score;
+        var badge = $("level-badge");
+        badge.textContent = lv.name;
+        badge.className = "level-badge " + lv.cls;
+        $("result-desc").textContent = lv.desc;
+        $("tips-title").textContent = lv.tipsTitle;
+        var ul = $("tips-list");
+        ul.innerHTML = "";
+        lv.tips.forEach(function (t) {
+          var li = document.createElement("li");
+          li.textContent = t;
+          ul.appendChild(li);
+        });
+        var bands = $("bands").children;
+        for (var i = 0; i < bands.length; i++) {
+          var isCur = bands[i].getAttribute("data-band") === key;
+          bands[i].classList.toggle("current", isCur);
+          var old = bands[i].querySelector(".you");
+          if (old) old.remove();
+          if (isCur) {
+            var tag = document.createElement("span");
+            tag.className = "you"; tag.textContent = "你在这里";
+            bands[i].insertBefore(tag, bands[i].querySelector(".range"));
+          }
+        }
+        // 仪表盘动画：半圆弧长约 289
+        var arc = $("gauge-arc");
+        arc.setAttribute("stroke", lv.color);
+        arc.style.transition = "none";
+        arc.style.strokeDashoffset = "289";
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            arc.style.transition = "stroke-dashoffset 1s ease";
+            arc.style.strokeDashoffset = String(289 * (1 - score / 40));
+          });
+        });
+      }
+
+      $("btn-start").addEventListener("click", function () {
+        answers = new Array(QUESTIONS.length).fill(null);
+        current = 0;
+        show(screenQuiz);
+        renderQuestion();
+      });
+      $("btn-prev").addEventListener("click", function () {
+        if (current > 0) { current--; renderQuestion(); }
+      });
+      $("btn-next").addEventListener("click", function () {
+        if (answers[current] === null) return;
+        if (current === QUESTIONS.length - 1) { showResult(); }
+        else { current++; renderQuestion(); }
+      });
+      $("btn-restart").addEventListener("click", function () {
+        stopBreath();
+        answers = new Array(QUESTIONS.length).fill(null);
+        current = 0;
+        show(screenStart);
+      });
+
+      /* ---------- 呼吸练习 ---------- */
+      var breathTimer = null, breathTimers = [];
+      var PHASES = [
+        { word: "吸气……", ms: 4000 },
+        { word: "屏住……", ms: 4000 },
+        { word: "呼气……", ms: 6000 }
+      ];
+      function runPhase(i) {
+        $("breath-word").textContent = PHASES[i].word;
+        breathTimers.push(setTimeout(function () { runPhase((i + 1) % PHASES.length); }, PHASES[i].ms));
+      }
+      function startBreath() {
+        $("breath-circle").classList.add("anim");
+        $("btn-breath").textContent = "停止练习";
+        runPhase(0);
+      }
+      function stopBreath() {
+        breathTimers.forEach(clearTimeout);
+        breathTimers = [];
+        var c = $("breath-circle");
+        if (c) c.classList.remove("anim");
+        var w = $("breath-word");
+        if (w) w.textContent = "准备好了就点开始";
+        var b = $("btn-breath");
+        if (b) b.textContent = "开始呼吸练习";
+      }
+      $("btn-breath").addEventListener("click", function () {
+        if (breathTimers.length) stopBreath(); else startBreath();
+      });
+    </script>
+  </body>
+</html>
